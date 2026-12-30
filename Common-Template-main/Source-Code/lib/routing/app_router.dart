@@ -5,6 +5,7 @@ import '../providers/schedule_provider.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/auth/register_screen.dart';
 import '../screens/calendar/government_calendar_screen.dart';
+import '../screens/calendar/personal_events_screen.dart';
 import '../screens/home/home_screen.dart';
 import '../screens/schemes/application_guide_screen.dart';
 import '../screens/schemes/scheme_details_screen.dart';
@@ -21,6 +22,7 @@ class AppRoutes {
   static const String schemeDetails = '/scheme-details';
   static const String applicationGuide = '/application-guide';
   static const String calendar = '/calendar';
+  static const String personalEvents = '/personal-events';
 }
 
 class AppRouter {
@@ -68,6 +70,11 @@ class AppRouter {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const GovernmentCalendarScreen(),
+        );
+      case AppRoutes.personalEvents:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const PersonalEventsScreen(),
         );
       case AppRoutes.splash:
       default:

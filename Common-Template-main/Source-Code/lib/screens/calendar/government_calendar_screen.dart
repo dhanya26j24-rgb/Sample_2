@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../models/calendar_event.dart';
+import '../../routing/app_router.dart';
 import '../../services/calendar_service.dart';
 
 class GovernmentCalendarScreen extends StatefulWidget {
@@ -78,7 +79,18 @@ class _GovernmentCalendarScreenState extends State<GovernmentCalendarScreen> {
         _selectedDay != null ? _eventsForDay(_selectedDay!) : _eventsForMonth();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Government Calendar')),
+      appBar: AppBar(
+        title: const Text('Government Calendar'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.event_note_outlined),
+            tooltip: 'My Events',
+            onPressed: () {
+              Navigator.of(context).pushNamed(AppRoutes.personalEvents);
+            },
+          ),
+        ],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
