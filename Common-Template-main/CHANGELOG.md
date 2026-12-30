@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f62af56] - 2026-12-30 22:59:00 IST
+
+- **Progression**: `f68a221` --> `da59079` --> `f62af56`
+- **Old Commit Hash**: `da59079`
+- **New Commit Hash**: `f62af56`
+- **Timestamp (IST)**: `2026-12-30 22:59:00 IST`
+- **Commit Message**: `feat(auth): implement AuthenticationService with duplicate checks`
+
+### Progression Summary
+Added `models/user_model.dart` with JSON serialization and `services/authentication_service.dart` with `register()` and `login()`.
+Enforced field validation, case-insensitive duplicate username/email prevention, and typed `AuthException` error handling.
+Wired `LoginScreen` and `RegisterScreen` to `AuthenticationService` with real feedback messages.
+Verified with `flutter analyze` (0 errors) and `flutter test` (1/1 passed).
+
+### Keylogger Report
+No keylogger `.log` file was used for this commit.
+
+---
+
 ## [f68a221] - 2026-12-30 22:53:00 IST
 
 - **Progression**: `b97573d` --> `c202060` --> `f68a221`
