@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5254c7b] - 2026-12-30 23:50:00 IST
+
+- **Progression**: `8ee4a54` --> `5532722` --> `5254c7b`
+- **Old Commit Hash**: `5532722`
+- **New Commit Hash**: `5254c7b`
+- **Timestamp (IST)**: `2026-12-30 23:50:00 IST`
+- **Commit Message**: `feat(tasks): add task completion tracking card and overdue stats`
+
+### Progression Summary
+Added `widgets/task_tracking_card.dart` showing completion percentage, progress bar, Pending/Completed/Overdue counts, and upcoming deadlines.
+Integrated `TaskTrackingCard` at the top of `screens/tasks/my_tasks_screen.dart`.
+Verified with `flutter analyze` (0 errors) and `flutter test` (1/1 passed).
+
+### Keylogger Report
+No keylogger `.log` file was used for this commit.
+
+---
+
 ## [8ee4a54] - 2026-12-30 23:44:00 IST
 
 - **Progression**: `22812e6` --> `60ab13d` --> `8ee4a54`
