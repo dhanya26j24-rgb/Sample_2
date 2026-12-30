@@ -26,6 +26,13 @@ class HomeScreen extends StatelessWidget {
         title: const Text(AppConstants.appName),
         actions: [
           IconButton(
+            icon: const Icon(Icons.notifications_outlined),
+            tooltip: 'Notifications',
+            onPressed: () {
+              Navigator.of(context).pushNamed(AppRoutes.notifications);
+            },
+          ),
+          IconButton(
             icon: const Icon(Icons.task_alt_outlined),
             tooltip: 'My Tasks',
             onPressed: () {
