@@ -7,14 +7,15 @@ import '../models/task_item.dart';
 class TaskTrackingCard extends StatelessWidget {
   final List<TaskItem> tasks;
 
-  const TaskTrackingCard({
-    super.key,
-    required this.tasks,
-  });
+  const TaskTrackingCard({super.key, required this.tasks});
 
   bool _isOverdue(TaskItem task, DateTime today) {
     if (task.status == TaskStatus.completed) return false;
-    final dueDay = DateTime(task.dueDate.year, task.dueDate.month, task.dueDate.day);
+    final dueDay = DateTime(
+      task.dueDate.year,
+      task.dueDate.month,
+      task.dueDate.day,
+    );
     return dueDay.isBefore(today);
   }
 
@@ -24,8 +25,9 @@ class TaskTrackingCard extends StatelessWidget {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
 
-    final completedCount =
-        tasks.where((t) => t.status == TaskStatus.completed).length;
+    final completedCount = tasks
+        .where((t) => t.status == TaskStatus.completed)
+        .length;
     final overdueCount = tasks.where((t) => _isOverdue(t, today)).length;
     final pendingCount = tasks.length - completedCount - overdueCount;
     final ratio = tasks.isEmpty ? 0.0 : completedCount / tasks.length;
@@ -155,10 +157,7 @@ class _StatusCount extends StatelessWidget {
         ),
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 12,
-            color: AppColors.textSecondary,
-          ),
+          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
         ),
       ],
     );

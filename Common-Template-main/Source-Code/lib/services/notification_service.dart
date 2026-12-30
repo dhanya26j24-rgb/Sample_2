@@ -6,16 +6,14 @@ class NotificationService {
       AppNotification(
         id: 'n-1',
         title: 'Scheme Deadline Approaching',
-        message:
-            'Digital Citizen Scholarship closes on March 31, 2027. Verify your documents early.',
+        message: 'Digital Citizen Scholarship closes on March 31, 2027. Verify your documents early.',
         type: NotificationType.schemeDeadline,
         timestamp: DateTime(2027, 1, 15, 9, 0),
       ),
       AppNotification(
         id: 'n-2',
         title: 'Upcoming Calendar Event',
-        message:
-            'Renewal Window for Senior Citizen Welfare Scheme opens on January 20, 2027.',
+        message: 'Renewal Window for Senior Citizen Welfare Scheme opens on January 20, 2027.',
         type: NotificationType.calendarEvent,
         timestamp: DateTime(2027, 1, 14, 10, 30),
       ),

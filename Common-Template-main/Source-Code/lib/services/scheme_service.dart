@@ -7,8 +7,7 @@ class SchemeService {
         id: 'sch-01',
         title: 'Digital Citizen Scholarship Scheme',
         department: 'Department of Higher Education',
-        overview:
-            'Financial assistance program supporting meritorious students pursuing undergraduate and postgraduate studies in recognized institutions.',
+        overview: 'Financial assistance program supporting meritorious students pursuing undergraduate and postgraduate studies in recognized institutions.',
         eligibility: [
           'Resident citizen enrolled in a recognized institution.',
           'Minimum 75% marks in the previous qualifying examination.',

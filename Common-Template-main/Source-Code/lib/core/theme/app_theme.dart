@@ -43,21 +43,9 @@ class AppTheme {
         fontWeight: FontWeight.w600,
         color: primaryColor,
       ),
-      bodyLarge: TextStyle(
-        fontSize: 15,
-        height: 1.45,
-        color: primaryColor,
-      ),
-      bodyMedium: TextStyle(
-        fontSize: 14,
-        height: 1.4,
-        color: secondaryColor,
-      ),
-      bodySmall: TextStyle(
-        fontSize: 12,
-        height: 1.35,
-        color: secondaryColor,
-      ),
+      bodyLarge: TextStyle(fontSize: 15, height: 1.45, color: primaryColor),
+      bodyMedium: TextStyle(fontSize: 14, height: 1.4, color: secondaryColor),
+      bodySmall: TextStyle(fontSize: 12, height: 1.35, color: secondaryColor),
       labelLarge: const TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,
@@ -158,9 +146,7 @@ class AppTheme {
         backgroundColor: AppColors.navyBlue,
         foregroundColor: AppColors.white,
         elevation: 2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
       checkboxTheme: CheckboxThemeData(
         fillColor: WidgetStateProperty.resolveWith((states) {
@@ -274,9 +260,7 @@ class AppTheme {
         backgroundColor: AppColors.lightBlue,
         foregroundColor: AppColors.navyBlue,
         elevation: 2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
     );
   }

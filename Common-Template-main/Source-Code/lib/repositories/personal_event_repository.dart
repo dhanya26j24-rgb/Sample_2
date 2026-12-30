@@ -6,7 +6,7 @@ class PersonalEventRepository {
   final LocalStorageService _storage;
 
   PersonalEventRepository({LocalStorageService? storage})
-      : _storage = storage ?? LocalStorageService();
+    : _storage = storage ?? LocalStorageService();
 
   Future<List<PersonalEvent>> loadEvents() async {
     final raw = await _storage.readStringList(_storageKey);

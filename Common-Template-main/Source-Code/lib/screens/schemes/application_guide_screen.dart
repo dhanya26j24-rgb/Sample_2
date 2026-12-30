@@ -6,10 +6,7 @@ import '../../models/scheme_model.dart';
 class ApplicationGuideScreen extends StatefulWidget {
   final SchemeModel scheme;
 
-  const ApplicationGuideScreen({
-    super.key,
-    required this.scheme,
-  });
+  const ApplicationGuideScreen({super.key, required this.scheme});
 
   @override
   State<ApplicationGuideScreen> createState() => _ApplicationGuideScreenState();
@@ -62,10 +59,14 @@ class _ApplicationGuideScreenState extends State<ApplicationGuideScreen> {
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: allDone ? const Color(0xFFE6F4EA) : AppColors.lightBlueSurface,
+                color: allDone
+                    ? const Color(0xFFE6F4EA)
+                    : AppColors.lightBlueSurface,
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
-                  color: allDone ? const Color(0xFF81C995) : AppColors.lightBlueBorder,
+                  color: allDone
+                      ? const Color(0xFF81C995)
+                      : AppColors.lightBlueBorder,
                 ),
               ),
               child: Column(
@@ -93,7 +94,9 @@ class _ApplicationGuideScreenState extends State<ApplicationGuideScreen> {
                       value: progress,
                       minHeight: 8,
                       backgroundColor: AppColors.white,
-                      color: allDone ? const Color(0xFF1E8E3E) : AppColors.navyBlue,
+                      color: allDone
+                          ? const Color(0xFF1E8E3E)
+                          : AppColors.navyBlue,
                     ),
                   ),
                 ],
@@ -165,7 +168,9 @@ class _ChecklistSection extends StatelessWidget {
             ...List.generate(items.length, (index) {
               final key = '$prefix-$index';
               final checked = completedKeys.contains(key);
-              final label = numbered ? '${index + 1}. ${items[index]}' : items[index];
+              final label = numbered
+                  ? '${index + 1}. ${items[index]}'
+                  : items[index];
               return CheckboxListTile(
                 value: checked,
                 onChanged: (_) => onToggle(key),
@@ -175,7 +180,9 @@ class _ChecklistSection extends StatelessWidget {
                   label,
                   style: theme.textTheme.bodyLarge?.copyWith(
                     decoration: checked ? TextDecoration.lineThrough : null,
-                    color: checked ? AppColors.textSecondary : AppColors.textPrimary,
+                    color: checked
+                        ? AppColors.textSecondary
+                        : AppColors.textPrimary,
                   ),
                 ),
               );

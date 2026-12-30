@@ -111,10 +111,12 @@ class _FavouritesDocumentsScreenState extends State<FavouritesDocumentsScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final completedDocs =
-        _documents.where((d) => _checkedDocuments.contains(d)).length;
-    final progress =
-        _documents.isEmpty ? 0.0 : completedDocs / _documents.length;
+    final completedDocs = _documents
+        .where((d) => _checkedDocuments.contains(d))
+        .length;
+    final progress = _documents.isEmpty
+        ? 0.0
+        : completedDocs / _documents.length;
 
     return DefaultTabController(
       length: 2,
@@ -223,8 +225,9 @@ class _FavouritesDocumentsScreenState extends State<FavouritesDocumentsScreen> {
                             title: Text(
                               doc,
                               style: theme.textTheme.bodyLarge?.copyWith(
-                                decoration:
-                                    checked ? TextDecoration.lineThrough : null,
+                                decoration: checked
+                                    ? TextDecoration.lineThrough
+                                    : null,
                                 color: checked
                                     ? AppColors.textSecondary
                                     : AppColors.textPrimary,

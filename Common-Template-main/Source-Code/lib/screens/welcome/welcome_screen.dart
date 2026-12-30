@@ -128,10 +128,7 @@ class _FeatureRow extends StatelessWidget {
   final IconData icon;
   final String text;
 
-  const _FeatureRow({
-    required this.icon,
-    required this.text,
-  });
+  const _FeatureRow({required this.icon, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -149,12 +146,7 @@ class _FeatureRow extends StatelessWidget {
           child: Icon(icon, size: 18, color: colorScheme.primary),
         ),
         const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            text,
-            style: theme.textTheme.bodyLarge,
-          ),
-        ),
+        Expanded(child: Text(text, style: theme.textTheme.bodyLarge)),
       ],
     );
   }

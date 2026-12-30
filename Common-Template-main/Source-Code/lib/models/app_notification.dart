@@ -1,8 +1,4 @@
-enum NotificationType {
-  schemeDeadline,
-  calendarEvent,
-  pendingTask,
-}
+enum NotificationType { schemeDeadline, calendarEvent, pendingTask }
 
 class AppNotification {
   final String id;

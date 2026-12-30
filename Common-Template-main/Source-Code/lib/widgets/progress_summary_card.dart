@@ -39,8 +39,9 @@ class ProgressSummaryCard extends StatelessWidget {
                 Text(
                   '$completedCount of $totalCount tasks completed',
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onPrimaryContainer
-                        .withValues(alpha: 0.8),
+                    color: colorScheme.onPrimaryContainer.withValues(
+                      alpha: 0.8,
+                    ),
                   ),
                 ),
               ],
@@ -48,8 +49,9 @@ class ProgressSummaryCard extends StatelessWidget {
           ),
           CircularProgressIndicator(
             value: progress,
-            backgroundColor:
-                colorScheme.onPrimaryContainer.withValues(alpha: 0.15),
+            backgroundColor: colorScheme.onPrimaryContainer.withValues(
+              alpha: 0.15,
+            ),
             color: colorScheme.primary,
             strokeWidth: 6,
           ),

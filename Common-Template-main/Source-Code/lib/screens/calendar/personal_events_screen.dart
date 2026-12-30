@@ -51,9 +51,8 @@ class _PersonalEventsScreenState extends State<PersonalEventsScreen> {
     final updated = _events.where((e) => e.id != event.id).toList();
     await _saveAndRefresh(updated);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Deleted "${event.title}"')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('Deleted "${event.title}"')));
   }
 
   Future<void> _showEventForm({PersonalEvent? existing}) async {
@@ -110,8 +109,9 @@ class _PersonalEventsScreenState extends State<PersonalEventsScreen> {
                       const SizedBox(height: 12),
                       DropdownButtonFormField<String>(
                         initialValue: selectedCategory,
-                        decoration:
-                            const InputDecoration(labelText: 'Category'),
+                        decoration: const InputDecoration(
+                          labelText: 'Category',
+                        ),
                         items: _categories
                             .map(
                               (c) => DropdownMenuItem(value: c, child: Text(c)),
@@ -169,9 +169,9 @@ class _PersonalEventsScreenState extends State<PersonalEventsScreen> {
                           if (!formKey.currentState!.validate()) return;
                           final timeText = selectedTime.format(context);
                           final event = PersonalEvent(
-                            id: existing?.id ??
-                                DateTime.now()
-                                    .microsecondsSinceEpoch
+                            id:
+                                existing?.id ??
+                                DateTime.now().microsecondsSinceEpoch
                                     .toString(),
                             title: titleCtrl.text.trim(),
                             description: descCtrl.text.trim(),
@@ -182,8 +182,8 @@ class _PersonalEventsScreenState extends State<PersonalEventsScreen> {
                           final updated = existing == null
                               ? [..._events, event]
                               : _events
-                                  .map((e) => e.id == existing.id ? event : e)
-                                  .toList();
+                                    .map((e) => e.id == existing.id ? event : e)
+                                    .toList();
                           Navigator.of(sheetContext).pop();
                           await _saveAndRefresh(updated);
                         },
@@ -213,69 +213,68 @@ class _PersonalEventsScreenState extends State<PersonalEventsScreen> {
         child: _isLoading
             ? const Center(child: CircularProgressIndicator())
             : _events.isEmpty
-                ? Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Text(
-                        'No personal events yet.\nTap "Add Event" to schedule one.',
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodyMedium,
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    'No personal events yet.\nTap "Add Event" to schedule one.',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ),
+              )
+            : ListView.builder(
+                padding: const EdgeInsets.all(16),
+                itemCount: _events.length,
+                itemBuilder: (context, index) {
+                  final event = _events[index];
+                  return Card(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    child: ListTile(
+                      title: Text(
+                        event.title,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      subtitle: Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (event.description.isNotEmpty)
+                              Text(event.description),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${DateFormat('MMM d, yyyy').format(event.date)} • ${event.time} • ${event.category}',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: AppColors.navyBlue,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            icon: const Icon(Icons.edit_outlined),
+                            tooltip: 'Edit',
+                            onPressed: () => _showEventForm(existing: event),
+                          ),
+                          IconButton(
+                            icon: const Icon(
+                              Icons.delete_outline,
+                              color: Color(0xFFD93025),
+                            ),
+                            tooltip: 'Delete',
+                            onPressed: () => _deleteEvent(event),
+                          ),
+                        ],
                       ),
                     ),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.all(16),
-                    itemCount: _events.length,
-                    itemBuilder: (context, index) {
-                      final event = _events[index];
-                      return Card(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        child: ListTile(
-                          title: Text(
-                            event.title,
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          subtitle: Padding(
-                            padding: const EdgeInsets.only(top: 4),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (event.description.isNotEmpty)
-                                  Text(event.description),
-                                const SizedBox(height: 4),
-                                Text(
-                                  '${DateFormat('MMM d, yyyy').format(event.date)} • ${event.time} • ${event.category}',
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: AppColors.navyBlue,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton(
-                                icon: const Icon(Icons.edit_outlined),
-                                tooltip: 'Edit',
-                                onPressed: () =>
-                                    _showEventForm(existing: event),
-                              ),
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.delete_outline,
-                                  color: Color(0xFFD93025),
-                                ),
-                                tooltip: 'Delete',
-                                onPressed: () => _deleteEvent(event),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
+                  );
+                },
+              ),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showEventForm(),

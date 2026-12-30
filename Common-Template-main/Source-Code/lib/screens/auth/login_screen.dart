@@ -169,10 +169,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ],
                 ),
                 const SizedBox(height: 20),
-                ElevatedButton(
-                  onPressed: _submit,
-                  child: const Text('Login'),
-                ),
+                ElevatedButton(onPressed: _submit, child: const Text('Login')),
                 const SizedBox(height: 12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,

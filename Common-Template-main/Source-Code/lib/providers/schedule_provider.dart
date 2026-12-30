@@ -9,7 +9,7 @@ class ScheduleProvider extends ChangeNotifier {
   bool _isLoaded = false;
 
   ScheduleProvider({ScheduleRepository? repository})
-      : _repository = repository ?? ScheduleRepository() {
+    : _repository = repository ?? ScheduleRepository() {
     _items = const [
       ScheduleItem(
         id: '1',

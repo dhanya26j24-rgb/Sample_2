@@ -71,12 +71,15 @@ class _GovernmentCalendarScreenState extends State<GovernmentCalendarScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final monthLabel = DateFormat('MMMM yyyy').format(_focusedMonth);
-    final daysInMonth =
-        DateUtils.getDaysInMonth(_focusedMonth.year, _focusedMonth.month);
+    final daysInMonth = DateUtils.getDaysInMonth(
+      _focusedMonth.year,
+      _focusedMonth.month,
+    );
     final firstWeekday =
         DateTime(_focusedMonth.year, _focusedMonth.month, 1).weekday % 7;
-    final visibleEvents =
-        _selectedDay != null ? _eventsForDay(_selectedDay!) : _eventsForMonth();
+    final visibleEvents = _selectedDay != null
+        ? _eventsForDay(_selectedDay!)
+        : _eventsForMonth();
 
     return Scaffold(
       appBar: AppBar(
@@ -134,10 +137,10 @@ class _GovernmentCalendarScreenState extends State<GovernmentCalendarScreen> {
                       itemCount: firstWeekday + daysInMonth,
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 7,
-                        mainAxisSpacing: 4,
-                        crossAxisSpacing: 4,
-                      ),
+                            crossAxisCount: 7,
+                            mainAxisSpacing: 4,
+                            crossAxisSpacing: 4,
+                          ),
                       itemBuilder: (context, index) {
                         if (index < firstWeekday) {
                           return const SizedBox.shrink();
@@ -149,7 +152,8 @@ class _GovernmentCalendarScreenState extends State<GovernmentCalendarScreen> {
                           dayNum,
                         );
                         final dayEvents = _eventsForDay(day);
-                        final isSelected = _selectedDay != null &&
+                        final isSelected =
+                            _selectedDay != null &&
                             _selectedDay!.year == day.year &&
                             _selectedDay!.month == day.month &&
                             _selectedDay!.day == day.day;
@@ -170,7 +174,8 @@ class _GovernmentCalendarScreenState extends State<GovernmentCalendarScreen> {
                                 Text(
                                   '$dayNum',
                                   style: TextStyle(
-                                    fontWeight: isSelected || dayEvents.isNotEmpty
+                                    fontWeight:
+                                        isSelected || dayEvents.isNotEmpty
                                         ? FontWeight.w700
                                         : FontWeight.w400,
                                     color: isSelected
@@ -182,7 +187,8 @@ class _GovernmentCalendarScreenState extends State<GovernmentCalendarScreen> {
                                   Padding(
                                     padding: const EdgeInsets.only(top: 2),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: dayEvents.take(3).map((e) {
                                         return Container(
                                           width: 5,
@@ -264,7 +270,10 @@ class _GovernmentCalendarScreenState extends State<GovernmentCalendarScreen> {
                         borderRadius: BorderRadius.circular(6),
                       ),
                     ),
-                    title: Text(event.title, style: theme.textTheme.titleMedium),
+                    title: Text(
+                      event.title,
+                      style: theme.textTheme.titleMedium,
+                    ),
                     subtitle: Text(
                       '${event.schemeName} • ${DateFormat('MMM d').format(event.date)}\n${event.description}',
                     ),

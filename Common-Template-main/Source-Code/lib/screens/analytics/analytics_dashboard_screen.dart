@@ -35,8 +35,9 @@ class _AnalyticsDashboardScreenState extends State<AnalyticsDashboardScreen> {
     final tasks = await _taskRepo.loadTasks();
     final events = CalendarService().getEvents();
 
-    final completed =
-        tasks.where((t) => t.status == TaskStatus.completed).length;
+    final completed = tasks
+        .where((t) => t.status == TaskStatus.completed)
+        .length;
     final pending = tasks.length - completed;
 
     if (!mounted) return;

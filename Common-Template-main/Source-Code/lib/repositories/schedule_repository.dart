@@ -6,11 +6,9 @@ class ScheduleRepository {
   final LocalStorageService _storage;
   final ScheduleService _service;
 
-  ScheduleRepository({
-    LocalStorageService? storage,
-    ScheduleService? service,
-  })  : _storage = storage ?? LocalStorageService(),
-        _service = service ?? ScheduleService();
+  ScheduleRepository({LocalStorageService? storage, ScheduleService? service})
+    : _storage = storage ?? LocalStorageService(),
+      _service = service ?? ScheduleService();
 
   Future<List<ScheduleItem>> loadItems() async {
     final raw = await _storage.readStringList(

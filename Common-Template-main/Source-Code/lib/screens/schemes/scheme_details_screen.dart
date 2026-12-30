@@ -7,10 +7,7 @@ import '../../routing/app_router.dart';
 class SchemeDetailsScreen extends StatelessWidget {
   final SchemeModel scheme;
 
-  const SchemeDetailsScreen({
-    super.key,
-    required this.scheme,
-  });
+  const SchemeDetailsScreen({super.key, required this.scheme});
 
   @override
   Widget build(BuildContext context) {
@@ -97,10 +94,8 @@ class SchemeDetailsScreen extends StatelessWidget {
             const SizedBox(height: 8),
             ElevatedButton.icon(
               onPressed: () {
-                Navigator.of(context).pushNamed(
-                  AppRoutes.applicationGuide,
-                  arguments: scheme,
-                );
+                Navigator.of(context)
+                    .pushNamed(AppRoutes.applicationGuide, arguments: scheme);
               },
               icon: const Icon(Icons.checklist_rounded),
               label: const Text('Open Application Guide'),

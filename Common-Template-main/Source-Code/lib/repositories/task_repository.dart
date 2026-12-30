@@ -6,7 +6,7 @@ class TaskRepository {
   final LocalStorageService _storage;
 
   TaskRepository({LocalStorageService? storage})
-      : _storage = storage ?? LocalStorageService();
+    : _storage = storage ?? LocalStorageService();
 
   Future<List<TaskItem>> loadTasks() async {
     final raw = await _storage.readStringList(_storageKey);

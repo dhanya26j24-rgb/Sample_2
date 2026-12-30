@@ -45,9 +45,8 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
     final updated = _tasks.where((t) => t.id != task.id).toList();
     await _saveAndRefresh(updated);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Deleted "${task.name}"')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('Deleted "${task.name}"')));
   }
 
   Color _priorityColor(TaskPriority priority) {
@@ -121,8 +120,9 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
                       const SizedBox(height: 16),
                       TextFormField(
                         controller: nameCtrl,
-                        decoration:
-                            const InputDecoration(labelText: 'Task Name'),
+                        decoration: const InputDecoration(
+                          labelText: 'Task Name',
+                        ),
                         validator: (v) => (v == null || v.trim().isEmpty)
                             ? 'Task name is required'
                             : null,
@@ -131,8 +131,9 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
                       TextFormField(
                         controller: descCtrl,
                         maxLines: 2,
-                        decoration:
-                            const InputDecoration(labelText: 'Description'),
+                        decoration: const InputDecoration(
+                          labelText: 'Description',
+                        ),
                       ),
                       const SizedBox(height: 12),
                       OutlinedButton.icon(
@@ -158,8 +159,9 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
                           Expanded(
                             child: DropdownButtonFormField<TaskPriority>(
                               initialValue: priority,
-                              decoration:
-                                  const InputDecoration(labelText: 'Priority'),
+                              decoration: const InputDecoration(
+                                labelText: 'Priority',
+                              ),
                               items: TaskPriority.values
                                   .map(
                                     (p) => DropdownMenuItem(
@@ -179,8 +181,9 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
                           Expanded(
                             child: DropdownButtonFormField<TaskStatus>(
                               initialValue: status,
-                              decoration:
-                                  const InputDecoration(labelText: 'Status'),
+                              decoration: const InputDecoration(
+                                labelText: 'Status',
+                              ),
                               items: TaskStatus.values
                                   .map(
                                     (s) => DropdownMenuItem(
@@ -203,9 +206,9 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
                         onPressed: () async {
                           if (!formKey.currentState!.validate()) return;
                           final task = TaskItem(
-                            id: existing?.id ??
-                                DateTime.now()
-                                    .microsecondsSinceEpoch
+                            id:
+                                existing?.id ??
+                                DateTime.now().microsecondsSinceEpoch
                                     .toString(),
                             name: nameCtrl.text.trim(),
                             description: descCtrl.text.trim(),
@@ -216,8 +219,8 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
                           final updated = existing == null
                               ? [..._tasks, task]
                               : _tasks
-                                  .map((t) => t.id == existing.id ? task : t)
-                                  .toList();
+                                    .map((t) => t.id == existing.id ? task : t)
+                                    .toList();
                           Navigator.of(sheetContext).pop();
                           await _saveAndRefresh(updated);
                         },
@@ -301,12 +304,14 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
                                 child: ListTile(
                                   title: Text(
                                     task.name,
-                                    style: theme.textTheme.titleMedium?.copyWith(
-                                      decoration:
-                                          task.status == TaskStatus.completed
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(
+                                          decoration:
+                                              task.status ==
+                                                  TaskStatus.completed
                                               ? TextDecoration.lineThrough
                                               : null,
-                                    ),
+                                        ),
                                   ),
                                   subtitle: Padding(
                                     padding: const EdgeInsets.only(top: 6),
@@ -325,16 +330,16 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
                                               'Due: ${DateFormat('MMM d, yyyy').format(task.dueDate)}',
                                               style: theme.textTheme.bodySmall
                                                   ?.copyWith(
-                                                color: AppColors.navyBlue,
-                                                fontWeight: FontWeight.w600,
-                                              ),
+                                                    color: AppColors.navyBlue,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
                                             ),
                                             Container(
                                               padding:
                                                   const EdgeInsets.symmetric(
-                                                horizontal: 8,
-                                                vertical: 2,
-                                              ),
+                                                    horizontal: 8,
+                                                    vertical: 2,
+                                                  ),
                                               decoration: BoxDecoration(
                                                 color: pColor.withValues(
                                                   alpha: 0.14,
@@ -354,9 +359,9 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
                                             Container(
                                               padding:
                                                   const EdgeInsets.symmetric(
-                                                horizontal: 8,
-                                                vertical: 2,
-                                              ),
+                                                    horizontal: 8,
+                                                    vertical: 2,
+                                                  ),
                                               decoration: BoxDecoration(
                                                 color:
                                                     AppColors.lightBlueSurface,

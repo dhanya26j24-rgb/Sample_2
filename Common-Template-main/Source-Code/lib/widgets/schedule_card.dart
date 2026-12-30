@@ -6,11 +6,7 @@ class ScheduleCard extends StatelessWidget {
   final ScheduleItem item;
   final VoidCallback onToggle;
 
-  const ScheduleCard({
-    super.key,
-    required this.item,
-    required this.onToggle,
-  });
+  const ScheduleCard({super.key, required this.item, required this.onToggle});
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +20,7 @@ class ScheduleCard extends StatelessWidget {
         leading: Checkbox(
           value: item.isCompleted,
           onChanged: (_) => onToggle(),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(6),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         ),
         title: Text(
           item.title,

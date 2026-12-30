@@ -10,10 +10,7 @@ import '../../widgets/schedule_card.dart';
 class HomeScreen extends StatelessWidget {
   final ScheduleProvider provider;
 
-  const HomeScreen({
-    super.key,
-    required this.provider,
-  });
+  const HomeScreen({super.key, required this.provider});
 
   @override
   Widget build(BuildContext context) {

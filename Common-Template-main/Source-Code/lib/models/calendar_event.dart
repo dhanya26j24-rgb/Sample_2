@@ -1,9 +1,4 @@
-enum CalendarEventType {
-  opening,
-  closing,
-  renewal,
-  milestone,
-}
+enum CalendarEventType { opening, closing, renewal, milestone }
 
 class CalendarEvent {
   final String id;

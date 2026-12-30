@@ -1,16 +1,8 @@
 import 'dart:convert';
 
-enum TaskPriority {
-  low,
-  medium,
-  high,
-}
+enum TaskPriority { low, medium, high }
 
-enum TaskStatus {
-  pending,
-  inProgress,
-  completed,
-}
+enum TaskStatus { pending, inProgress, completed }
 
 class TaskItem {
   final String id;

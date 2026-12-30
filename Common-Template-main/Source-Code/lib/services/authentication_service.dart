@@ -17,11 +17,7 @@ class AuthResult {
   final String message;
   final UserModel? user;
 
-  const AuthResult._({
-    required this.success,
-    required this.message,
-    this.user,
-  });
+  const AuthResult._({required this.success, required this.message, this.user});
 
   factory AuthResult.ok(UserModel user, String message) {
     return AuthResult._(success: true, message: message, user: user);
@@ -36,7 +32,7 @@ class AuthenticationService {
   final UserDatabase _database;
 
   AuthenticationService({UserDatabase? database})
-      : _database = database ?? UserDatabase();
+    : _database = database ?? UserDatabase();
 
   Future<AuthResult> register({
     required String name,
@@ -47,7 +43,8 @@ class AuthenticationService {
     required String confirmPassword,
   }) async {
     try {
-      final error = Validators.name(name) ??
+      final error =
+          Validators.name(name) ??
           Validators.username(username) ??
           Validators.email(email) ??
           Validators.phone(phone) ??

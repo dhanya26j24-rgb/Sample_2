@@ -63,14 +63,16 @@ class AppRouter {
           builder: (_) => HomeScreen(provider: scheduleProvider),
         );
       case AppRoutes.schemeDetails:
-        final scheme = settings.arguments as SchemeModel? ??
+        final scheme =
+            settings.arguments as SchemeModel? ??
             SchemeService().getSampleSchemes().first;
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => SchemeDetailsScreen(scheme: scheme),
         );
       case AppRoutes.applicationGuide:
-        final scheme = settings.arguments as SchemeModel? ??
+        final scheme =
+            settings.arguments as SchemeModel? ??
             SchemeService().getSampleSchemes().first;
         return MaterialPageRoute<void>(
           settings: settings,

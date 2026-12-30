@@ -31,8 +31,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   void _markAllRead() {
     setState(() {
-      _notifications =
-          _notifications.map((n) => n.copyWith(isRead: true)).toList();
+      _notifications = _notifications
+          .map((n) => n.copyWith(isRead: true))
+          .toList();
     });
   }
 
@@ -107,8 +108,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       title: Text(
                         item.title,
                         style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight:
-                              item.isRead ? FontWeight.w500 : FontWeight.w700,
+                          fontWeight: item.isRead
+                              ? FontWeight.w500
+                              : FontWeight.w700,
                         ),
                       ),
                       subtitle: Padding(
