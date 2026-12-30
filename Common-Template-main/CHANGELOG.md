@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c1a2a68] - 2026-12-30 23:22:00 IST
+
+- **Progression**: `a59b08d` --> `597d467` --> `c1a2a68`
+- **Old Commit Hash**: `597d467`
+- **New Commit Hash**: `c1a2a68`
+- **Timestamp (IST)**: `2026-12-30 23:22:00 IST`
+- **Commit Message**: `feat(ui): add step-by-step application guide with checklists`
+
+### Progression Summary
+Added `screens/schemes/application_guide_screen.dart` with interactive completion checklists for Eligibility, Required Documents, and Application Steps.
+Added progress indicator banner, completion state, and checklist reset action.
+Wired `AppRoutes.applicationGuide` in `routing/app_router.dart` and added navigation button on `SchemeDetailsScreen`.
+Verified with `flutter analyze` (0 errors) and `flutter test` (1/1 passed).
+
+### Keylogger Report
+No keylogger `.log` file was used for this commit.
+
+---
+
 ## [a59b08d] - 2026-12-30 23:12:00 IST
 
 - **Progression**: `fb9b526` --> `cda0a6e` --> `a59b08d`
