@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b97573d] - 2026-12-30 22:45:00 IST
+
+- **Progression**: `8ca9172` --> `2a0eac8` --> `f7baccb` --> `ec8d21e` --> `7558788` --> `b97573d`
+- **Old Commit Hash**: `7558788`
+- **New Commit Hash**: `b97573d`
+- **Timestamp (IST)**: `2026-12-30 22:45:00 IST`
+- **Commit Message**: `feat(auth): add registration screen with field validation`
+
+### Progression Summary
+Added `core/utils/validators.dart` with reusable validators for name, username, email, phone, password, and confirm password.
+Implemented `screens/auth/register_screen.dart` with all six registration fields, password visibility toggles, form validation, and navigation to Login.
+Verified with `flutter analyze` (0 errors) and `flutter test` (1/1 passed).
+
+### Keylogger Report
+No keylogger `.log` file was used for this commit.
+
+---
+
 ## [8ca9172] - 2026-12-30 22:30:00 IST
 
 - **Progression**: `1837485` --> `aab3ca4` --> `8ca9172`
