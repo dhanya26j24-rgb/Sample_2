@@ -1,6 +1,7 @@
 import '../core/utils/validators.dart';
 import '../models/user_model.dart';
-import '../storage/local_storage_service.dart';
+import '../storage/password_hasher.dart';
+import '../storage/user_database.dart';
 
 class AuthException implements Exception {
   final String message;
@@ -32,24 +33,10 @@ class AuthResult {
 }
 
 class AuthenticationService {
-  static const String _usersKey = 'scheduva_registered_users';
+  final UserDatabase _database;
 
-  final LocalStorageService _storage;
-
-  AuthenticationService({LocalStorageService? storage})
-      : _storage = storage ?? LocalStorageService();
-
-  Future<List<UserModel>> _loadUsers() async {
-    final raw = await _storage.readStringList(_usersKey);
-    return raw.map(UserModel.fromJson).toList();
-  }
-
-  Future<void> _saveUsers(List<UserModel> users) async {
-    await _storage.writeStringList(
-      _usersKey,
-      users.map((u) => u.toJson()).toList(),
-    );
-  }
+  AuthenticationService({UserDatabase? database})
+      : _database = database ?? UserDatabase();
 
   Future<AuthResult> register({
     required String name,
@@ -70,23 +57,15 @@ class AuthenticationService {
         throw AuthException(error);
       }
 
-      final users = await _loadUsers();
-      final normalizedUsername = username.trim().toLowerCase();
-      final normalizedEmail = email.trim().toLowerCase();
-
-      final duplicateUsername = users.any(
-        (u) => u.username.toLowerCase() == normalizedUsername,
-      );
-      if (duplicateUsername) {
+      final existingByUsername = await _database.findByUsername(username);
+      if (existingByUsername != null) {
         throw const AuthException(
           'An account with this username already exists.',
         );
       }
 
-      final duplicateEmail = users.any(
-        (u) => u.email.toLowerCase() == normalizedEmail,
-      );
-      if (duplicateEmail) {
+      final existingByEmail = await _database.findByEmail(email);
+      if (existingByEmail != null) {
         throw const AuthException(
           'An account with this email address already exists.',
         );
@@ -97,10 +76,10 @@ class AuthenticationService {
         username: username.trim(),
         email: email.trim(),
         phone: phone.trim(),
-        password: password,
+        password: PasswordHasher.hash(password),
       );
 
-      await _saveUsers([...users, newUser]);
+      await _database.insertUser(newUser);
       return AuthResult.ok(newUser, 'Account created successfully.');
     } on AuthException catch (e) {
       return AuthResult.failure(e.message);
@@ -122,22 +101,12 @@ class AuthenticationService {
         throw AuthException(error);
       }
 
-      final users = await _loadUsers();
-      final normalizedUsername = username.trim().toLowerCase();
-
-      UserModel? matchedUser;
-      for (final user in users) {
-        if (user.username.toLowerCase() == normalizedUsername) {
-          matchedUser = user;
-          break;
-        }
-      }
-
+      final matchedUser = await _database.findByUsername(username);
       if (matchedUser == null) {
         throw const AuthException('No account found with that username.');
       }
 
-      if (matchedUser.password != password) {
+      if (!PasswordHasher.verify(password, matchedUser.password)) {
         throw const AuthException('Incorrect password. Please try again.');
       }
 
