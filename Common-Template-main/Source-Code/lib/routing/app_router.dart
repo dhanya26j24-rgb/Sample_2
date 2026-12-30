@@ -5,9 +5,11 @@ import '../providers/schedule_provider.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/auth/register_screen.dart';
 import '../screens/calendar/government_calendar_screen.dart';
+import '../screens/analytics/analytics_dashboard_screen.dart';
 import '../screens/calendar/personal_events_screen.dart';
 import '../screens/favorites/favourites_documents_screen.dart';
 import '../screens/notifications/notifications_screen.dart';
+import '../screens/search/global_search_screen.dart';
 import '../screens/tasks/my_tasks_screen.dart';
 import '../screens/home/home_screen.dart';
 import '../screens/schemes/application_guide_screen.dart';
@@ -29,6 +31,8 @@ class AppRoutes {
   static const String myTasks = '/my-tasks';
   static const String notifications = '/notifications';
   static const String favouritesDocuments = '/favourites-documents';
+  static const String search = '/search';
+  static const String analytics = '/analytics';
 }
 
 class AppRouter {
@@ -96,6 +100,16 @@ class AppRouter {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const FavouritesDocumentsScreen(),
+        );
+      case AppRoutes.search:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const GlobalSearchScreen(),
+        );
+      case AppRoutes.analytics:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const AnalyticsDashboardScreen(),
         );
       case AppRoutes.splash:
       default:
