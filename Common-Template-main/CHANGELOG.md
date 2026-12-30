@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fb9b526] - 2026-12-30 23:11:00 IST
+
+- **Progression**: `f62af56` --> `dc8ee25` --> `fb9b526`
+- **Old Commit Hash**: `dc8ee25`
+- **New Commit Hash**: `fb9b526`
+- **Timestamp (IST)**: `2026-12-30 23:11:00 IST`
+- **Commit Message**: `feat(db): add sqlite user storage with salted sha256 password hashing`
+
+### Progression Summary
+Added `sqflite`, `path`, and `crypto` dependencies to `pubspec.yaml`.
+Implemented `storage/password_hasher.dart` (salted SHA-256) and `storage/user_database.dart` (SQLite `users` table with CRUD operations).
+Updated `AuthenticationService` to persist and verify users through `UserDatabase` and `PasswordHasher`.
+Verified with `flutter analyze` (0 errors) and `flutter test` (1/1 passed).
+
+### Keylogger Report
+No keylogger `.log` file was used for this commit.
+
+---
+
 ## [f62af56] - 2026-12-30 22:59:00 IST
 
 - **Progression**: `f68a221` --> `da59079` --> `f62af56`
