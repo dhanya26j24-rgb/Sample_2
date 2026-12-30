@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8ca9172] - 2026-12-30 22:30:00 IST
+
+- **Progression**: `1837485` --> `aab3ca4` --> `8ca9172`
+- **Old Commit Hash**: `aab3ca4`
+- **New Commit Hash**: `8ca9172`
+- **Timestamp (IST)**: `2026-12-30 22:30:00 IST`
+- **Commit Message**: `refactor(architecture): organize scheduva into layered folders`
+
+### Progression Summary
+Added `storage/local_storage_service.dart`, `services/schedule_service.dart`, `repositories/schedule_repository.dart`, `providers/schedule_provider.dart`, and `routing/app_router.dart`.
+Added JSON serialization (`toMap`, `fromMap`, `toJson`, `fromJson`) to `ScheduleItem` and extracted `ProgressSummaryCard` into `widgets/`.
+Updated `HomeScreen` and `ScheduvaApp` to use `ScheduleProvider` with `ListenableBuilder` and centralized named routing.
+Verified with `flutter analyze` (0 errors) and `flutter test` (1/1 passed).
+
+### Keylogger Report
+No keylogger `.log` file was used for this commit.
+
+---
+
 ## [1837485] - 2026-12-30 22:20:00 IST
 
 - **Progression**: `None (Initial Commit)` --> `1837485`
