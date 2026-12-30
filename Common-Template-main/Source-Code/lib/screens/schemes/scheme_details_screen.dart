@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../models/scheme_model.dart';
+import '../../routing/app_router.dart';
 
 class SchemeDetailsScreen extends StatelessWidget {
   final SchemeModel scheme;
@@ -92,6 +93,17 @@ class SchemeDetailsScreen extends StatelessWidget {
                   decoration: TextDecoration.underline,
                 ),
               ),
+            ),
+            const SizedBox(height: 8),
+            ElevatedButton.icon(
+              onPressed: () {
+                Navigator.of(context).pushNamed(
+                  AppRoutes.applicationGuide,
+                  arguments: scheme,
+                );
+              },
+              icon: const Icon(Icons.checklist_rounded),
+              label: const Text('Open Application Guide'),
             ),
           ],
         ),

@@ -5,6 +5,7 @@ import '../providers/schedule_provider.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/auth/register_screen.dart';
 import '../screens/home/home_screen.dart';
+import '../screens/schemes/application_guide_screen.dart';
 import '../screens/schemes/scheme_details_screen.dart';
 import '../screens/splash/splash_screen.dart';
 import '../screens/welcome/welcome_screen.dart';
@@ -17,6 +18,7 @@ class AppRoutes {
   static const String register = '/register';
   static const String home = '/home';
   static const String schemeDetails = '/scheme-details';
+  static const String applicationGuide = '/application-guide';
 }
 
 class AppRouter {
@@ -52,6 +54,13 @@ class AppRouter {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => SchemeDetailsScreen(scheme: scheme),
+        );
+      case AppRoutes.applicationGuide:
+        final scheme = settings.arguments as SchemeModel? ??
+            SchemeService().getSampleSchemes().first;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => ApplicationGuideScreen(scheme: scheme),
         );
       case AppRoutes.splash:
       default:
