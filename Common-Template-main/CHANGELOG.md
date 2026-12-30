@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [22812e6] - 2026-12-30 23:31:00 IST
+
+- **Progression**: `0de011a` --> `8818def` --> `22812e6`
+- **Old Commit Hash**: `8818def`
+- **New Commit Hash**: `22812e6`
+- **Timestamp (IST)**: `2026-12-30 23:31:00 IST`
+- **Commit Message**: `feat(calendar): add persistent personal calendar events CRUD`
+
+### Progression Summary
+Added `models/personal_event.dart` with JSON serialization and `repositories/personal_event_repository.dart` backed by `LocalStorageService`.
+Implemented `screens/calendar/personal_events_screen.dart` for viewing, adding, editing, and deleting events with date, time, and category.
+Registered `AppRoutes.personalEvents` and added the My Events action button on `GovernmentCalendarScreen`.
+Verified with `flutter analyze` (0 errors) and `flutter test` (1/1 passed).
+
+### Keylogger Report
+No keylogger `.log` file was used for this commit.
+
+---
+
 ## [0de011a] - 2026-12-30 23:27:00 IST
 
 - **Progression**: `c1a2a68` --> `fb01c40` --> `0de011a`
