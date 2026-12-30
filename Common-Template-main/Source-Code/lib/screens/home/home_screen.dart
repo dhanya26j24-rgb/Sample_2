@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../providers/schedule_provider.dart';
+import '../../routing/app_router.dart';
 import '../../widgets/progress_summary_card.dart';
 import '../../widgets/schedule_card.dart';
 
@@ -27,7 +28,9 @@ class HomeScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.calendar_today_outlined),
             tooltip: 'Calendar',
-            onPressed: () {},
+            onPressed: () {
+              Navigator.of(context).pushNamed(AppRoutes.calendar);
+            },
           ),
         ],
       ),
