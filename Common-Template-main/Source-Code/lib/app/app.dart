@@ -37,7 +37,7 @@ class _ScheduvaAppState extends State<ScheduvaApp> {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system,
-      initialRoute: AppRoutes.home,
+      initialRoute: AppRoutes.splash,
       onGenerateRoute: _appRouter.onGenerateRoute,
     );
   }
