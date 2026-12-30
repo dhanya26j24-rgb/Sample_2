@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8ee4a54] - 2026-12-30 23:44:00 IST
+
+- **Progression**: `22812e6` --> `60ab13d` --> `8ee4a54`
+- **Old Commit Hash**: `60ab13d`
+- **New Commit Hash**: `8ee4a54`
+- **Timestamp (IST)**: `2026-12-30 23:44:00 IST`
+- **Commit Message**: `feat(tasks): add My Tasks page with CRUD and status filters`
+
+### Progression Summary
+Added `models/task_item.dart` (`TaskPriority`, `TaskStatus`, `TaskItem`) and `repositories/task_repository.dart` backed by `LocalStorageService`.
+Implemented `screens/tasks/my_tasks_screen.dart` with status filter chips, priority/status badges, add/edit bottom sheet form, and delete action.
+Registered `AppRoutes.myTasks` and added the My Tasks action button on `HomeScreen`.
+Verified with `flutter analyze` (0 errors) and `flutter test` (1/1 passed).
+
+### Keylogger Report
+No keylogger `.log` file was used for this commit.
+
+---
+
 ## [22812e6] - 2026-12-30 23:31:00 IST
 
 - **Progression**: `0de011a` --> `8818def` --> `22812e6`
