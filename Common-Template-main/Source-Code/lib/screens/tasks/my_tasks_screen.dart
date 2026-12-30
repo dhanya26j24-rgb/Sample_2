@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../core/theme/app_theme.dart';
 import '../../models/task_item.dart';
 import '../../repositories/task_repository.dart';
+import '../../widgets/task_tracking_card.dart';
 
 class MyTasksScreen extends StatefulWidget {
   const MyTasksScreen({super.key});
@@ -250,6 +251,7 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
             ? const Center(child: CircularProgressIndicator())
             : Column(
                 children: [
+                  TaskTrackingCard(tasks: _tasks),
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
