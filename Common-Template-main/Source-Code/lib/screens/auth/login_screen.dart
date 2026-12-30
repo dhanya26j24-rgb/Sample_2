@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/validators.dart';
 import '../../routing/app_router.dart';
+import '../../services/authentication_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -13,6 +14,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _authService = AuthenticationService();
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
 
@@ -26,19 +28,29 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
+
+    final result = await _authService.login(
+      username: _usernameController.text,
+      password: _passwordController.text,
+    );
+
+    if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          _rememberMe
+          result.success && _rememberMe
               ? 'Signed in! Your session will be remembered.'
-              : 'Signed in successfully!',
+              : result.message,
         ),
       ),
     );
-    Navigator.of(context).pushReplacementNamed(AppRoutes.home);
+
+    if (result.success) {
+      Navigator.of(context).pushReplacementNamed(AppRoutes.home);
+    }
   }
 
   void _showForgotPasswordDialog() {
