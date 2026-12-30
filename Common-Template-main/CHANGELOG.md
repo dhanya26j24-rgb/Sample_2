@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0de011a] - 2026-12-30 23:27:00 IST
+
+- **Progression**: `c1a2a68` --> `fb01c40` --> `0de011a`
+- **Old Commit Hash**: `fb01c40`
+- **New Commit Hash**: `0de011a`
+- **Timestamp (IST)**: `2026-12-30 23:27:00 IST`
+- **Commit Message**: `feat(calendar): add interactive government scheme calendar`
+
+### Progression Summary
+Added `models/calendar_event.dart` and `services/calendar_service.dart` with opening, closing, renewal, and milestone events.
+Implemented `screens/calendar/government_calendar_screen.dart` with monthly navigation, color-coded day indicators, selection filtering, and legend.
+Registered `AppRoutes.calendar` and wired the calendar action button on `HomeScreen`.
+Verified with `flutter analyze` (0 errors) and `flutter test` (1/1 passed).
+
+### Keylogger Report
+No keylogger `.log` file was used for this commit.
+
+---
+
 ## [c1a2a68] - 2026-12-30 23:22:00 IST
 
 - **Progression**: `a59b08d` --> `597d467` --> `c1a2a68`
